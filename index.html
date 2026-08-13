@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Importadora | Sua Conexão com o Mundo</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0a192f',
+                        navyDark: '#060d18',
+                        navyCard: '#112240',
+                        gold: '#d4af37',
+                        goldHover: '#b89628',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-navyDark text-slate-200 font-sans antialiased selection:bg-gold selection:text-navy">
+
+    <!-- BARRA DE CÂMBIO -->
+    <div id="cambio-widget" class="bg-navyDark border-b border-gold/20 text-xs text-slate-400 py-1.5 px-4 text-center flex flex-wrap justify-center gap-4">
+        <span>💱 <strong class="text-white">Dólar (USD/BRL):</strong> <span id="usdbrl">---</span></span>
+        <span>💱 <strong class="text-white">Yuan (CNY/BRL):</strong> <span id="cnybrl">---</span></span>
+        <span class="text-gold/60">| Atualizado em <span id="data-cambio">---</span></span>
+    </div>
+
+    <!-- 9. MENU DA PÁGINA -->
+    <nav class="bg-navy/95 backdrop-blur-md border-b border-gold/20 sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <img src="assets/logo-icon.jpg" alt="Mega Importadora" class="h-11 w-11 rounded-full object-cover border border-gold/50 group-hover:scale-105 transition-transform">
+                    <div>
+                        <span class="text-lg sm:text-xl font-bold tracking-wider text-gold block leading-tight">MEGA IMPORTADORA</span>
+                        <span class="text-[10px] text-slate-400 tracking-widest uppercase block">Sua Conexão com o Mundo</span>
+                    </div>
+                </a>
+
+                <!-- Links principais visíveis em telas grandes -->
+                <div class="hidden lg:flex items-center gap-5 text-[11px] font-semibold uppercase tracking-wider">
+                    <a href="#inicio" class="hover:text-gold transition-colors">Início</a>
+                    <a href="#sobre" class="hover:text-gold transition-colors">Sobre nós</a>
+                    <a href="#servicos" class="hover:text-gold transition-colors">Serviços</a>
+                    <a href="#como-funciona" class="hover:text-gold transition-colors">Como funciona</a>
+                    <a href="#ferramentas" class="hover:text-gold transition-colors">Ferramentas</a>
+                    <a href="#contato" class="hover:text-gold transition-colors">Contato</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/5522999898596?text=Ol%C3%A1%2C%20Andr%C3%A9.%20Tenho%20interesse%20em%20importar%20produtos%20com%20a%20Mega%20Importadora%20e%20gostaria%20de%20entender%20como%20funciona%20a%20consultoria."
+                       target="_blank"
+                       class="hidden sm:flex bg-gold text-navy font-bold px-4 py-2.5 rounded-lg text-xs hover:bg-goldHover transition-all items-center gap-2 shadow-md hover:shadow-gold/20">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Falar com Consultor</span>
+                    </a>
+
+                    <!-- Botão hambúrguer: reúne o menu completo, sem apertar a barra -->
+                    <button id="menuToggle" onclick="toggleMenu()" aria-label="Abrir menu" class="w-11 h-11 flex items-center justify-center rounded-lg border border-gold/30 text-gold hover:bg-gold/10 transition-colors">
+                        <i id="menuIcon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel do menu completo -->
+        <div id="menuPanel" class="hidden border-t border-gold/20 bg-navy">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-sm font-medium">
+                <a href="#inicio" onclick="toggleMenu()" class="px-4 py-3 rounded-lg hover:bg-gold/10 hover:text-gold transition-colors">Início</a>
+                <a href="#sobre" onclick="toggleMenu()" class="px-4 py-3 rounded-lg hover:bg-gold/10 hover:text-gold transition-colors">Sobre nós</a>
+                <a href="#servicos" onclick="toggleMenu()" class="px-4 py-3 rounded-lg hover:bg-gold/10 hover:text-gold transition-colors">Serviços</a>
+                <a href="#como-funciona" onclick="toggleMenu()" class="px-4 py-3 rounded-lg hover:bg-gold/10 hover:text-gold transition-colors">Como funciona</a>
+                <a href="#beneficios-tributarios" onclick="toggleMenu()" class="px-4 py-3 rounded-lg hover:bg-gold/10 hover:text-gold transition-colors">Benefícios tributários</a>
+                <a href="#importacao-china" onclick="toggleMenu()" class="px-4 py-3 rounded-lg hover:bg-gold/10 hover:text-gold transition-colors">Importação da China</a>
+                <a href="#radar-siscomex" onclick="toggleMenu()" class="px-4 py-3 rounded-lg hover:bg-gold/10 hover:text-gold transition-colors">Radar/Siscomex</a>
+                <a href="#ferramentas" onclick="toggleMenu()" class="px-4 py-3 rounded-lg hover:bg-gold/10 hover:text-gold transition-colors">Ferramentas</a>
+                <a href="#contato" onclick="toggleMenu()" class="px-4 py-3 rounded-lg hover:bg-gold/10 hover:text-gold transition-colors">Contato</a>
+                <a href="https://wa.me/5522999898596?text=Ol%C3%A1%2C%20Andr%C3%A9.%20Tenho%20interesse%20em%20importar%20produtos%20com%20a%20Mega%20Importadora%20e%20gostaria%20de%20entender%20como%20funciona%20a%20consultoria."
+                   target="_blank"
+                   class="sm:hidden px-4 py-3 rounded-lg bg-gold text-navy font-bold flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> Falar com Consultor
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. PRIMEIRA DOBRA / CHAMADA PRINCIPAL -->
+    <section id="inicio" class="relative bg-gradient-to-b from-navy via-navy to-navyDark py-20 lg:py-28 px-4 border-b border-gold/10 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="text-gold text-xs md:text-sm font-semibold tracking-widest uppercase bg-gold/10 border border-gold/30 px-4 py-1.5 rounded-full inline-block mb-6">
+                Consultoria Especializada em Comércio Exterior
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight tracking-tight">
+                Importe produtos do mundo inteiro com segurança, estratégia tributária e acompanhamento especializado
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg lg:text-xl mb-10 max-w-3xl mx-auto leading-relaxed">
+                A Mega Importadora auxilia empresas brasileiras a importar produtos da China e de outros mercados internacionais, cuidando desde a pesquisa de fornecedores até o desembaraço aduaneiro, habilitação no Radar, análise tributária e estruturação da operação no Brasil.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+                <a href="#servicos"
+                   class="w-full sm:w-auto bg-gold text-navy font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-goldHover transition-all text-base flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Quero importar com segurança
+                </a>
+                <a href="https://wa.me/5522999898596?text=Ol%C3%A1%2C%20Andr%C3%A9.%20Tenho%20interesse%20em%20importar%20produtos%20com%20a%20Mega%20Importadora%20e%20gostaria%20de%20entender%20como%20funciona%20a%20consultoria."
+                   target="_blank"
+                   class="w-full sm:w-auto border border-gold/50 text-gold font-semibold px-8 py-4 rounded-xl hover:bg-gold/10 transition-all text-base flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Falar com um consultor
+                </a>
+            </div>
+
+            <div class="inline-flex items-center gap-3 bg-navyCard/80 border border-gold/20 px-6 py-3 rounded-full text-sm">
+                <i class="fa-solid fa-user-check text-gold"></i>
+                <span class="text-slate-300">Contato direto: <strong class="text-white">André Gomes</strong></span>
+                <span class="text-gold">•</span>
+                <a href="tel:22999898596" class="text-gold font-mono hover:underline">22 99989-8596</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SOBRE A MEGA IMPORTADORA -->
+    <section id="sobre" class="py-20 px-4 max-w-7xl mx-auto border-b border-gold/10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5">
+                <span class="text-gold text-xs font-bold uppercase tracking-widest block mb-2">Quem Somos</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Sua conexão com o mundo</h2>
+                <div class="w-16 h-1 bg-gold rounded mb-6"></div>
+                <div class="bg-navyCard p-6 rounded-2xl border border-gold/20">
+                    <i class="fa-solid fa-quote-left text-gold/30 text-4xl mb-2 block"></i>
+                    <p class="text-slate-300 italic text-sm leading-relaxed">
+                        "Atuamos como parceira estratégica para negócios que desejam importar produtos, reduzir custos, melhorar margens e vender no Brasil com uma estrutura tributária mais eficiente."
+                    </p>
+                </div>
+            </div>
+            <div class="lg:col-span-7 space-y-4 text-slate-300 text-base leading-relaxed">
+                <p>
+                    A <strong>Mega Importadora</strong> nasceu para ajudar empresas brasileiras a acessarem fornecedores internacionais com mais segurança, economia e controle.
+                </p>
+                <p>
+                    Nosso trabalho vai além da simples intermediação. Acompanhamos o cliente em todas as etapas da importação, desde a escolha do produto e negociação com fornecedores até a liberação da mercadoria e orientação tributária para comercialização no mercado brasileiro.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. SEÇÃO DE AUTORIDADE -->
+    <section class="py-16 bg-navy/60 border-b border-gold/10 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-gold text-xs font-bold uppercase tracking-widest">Nossos Pilares</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Importação com visão empresarial</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-navyCard p-8 rounded-2xl border border-gold/20">
+                    <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center text-gold text-2xl mb-4">
+                        <i class="fa-solid fa-shield-virus"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Segurança operacional</h3>
+                    <p class="text-slate-400 text-sm">Redução de riscos na escolha de fornecedores, pagamentos, documentos e logística.</p>
+                </div>
+                <div class="bg-navyCard p-8 rounded-2xl border border-gold/20">
+                    <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center text-gold text-2xl mb-4">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Eficiência tributária</h3>
+                    <p class="text-slate-400 text-sm">Estruturação da operação para melhorar a margem de lucro do cliente.</p>
+                </div>
+                <div class="bg-navyCard p-8 rounded-2xl border border-gold/20">
+                    <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center text-gold text-2xl mb-4">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Crescimento comercial</h3>
+                    <p class="text-slate-400 text-sm">Escolha de produtos com potencial de venda e competitividade no mercado brasileiro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. O QUE FAZEMOS -->
+    <section id="servicos" class="py-20 px-4 max-w-7xl mx-auto border-b border-gold/10">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-gold text-xs font-bold uppercase tracking-widest">Soluções Corporativas</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1 mb-4">Consultoria completa em importação</h2>
+            <p class="text-slate-400">
+                A Mega Importadora oferece uma solução completa para empresas que desejam importar com planejamento, segurança e menor risco operacional.
+            </p>
+        </div>
+
+        <div id="importacao-china" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-all">
+                <i class="fa-solid fa-magnifying-glass-dollar text-gold text-2xl mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Pesquisa de produtos para importação</h3>
+                <p class="text-slate-400 text-sm">Analisamos oportunidades de mercado, tendências, margem de venda, concorrência e viabilidade comercial para encontrar produtos com potencial de lucro.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-all">
+                <i class="fa-solid fa-industry text-gold text-2xl mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Busca e homologação de fornecedores</h3>
+                <p class="text-slate-400 text-sm">Localizamos fornecedores internacionais, principalmente na China, avaliando histórico, capacidade de produção, qualidade, documentação e confiabilidade.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-all">
+                <i class="fa-solid fa-handshake text-gold text-2xl mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Negociação internacional</h3>
+                <p class="text-slate-400 text-sm">Apoiamos o cliente na negociação com fornecedores, buscando melhores preços, condições comerciais, prazos de entrega, amostras e formas de pagamento mais seguras.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-all">
+                <i class="fa-solid fa-building-flag text-gold text-2xl mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Escritório de apoio na China</h3>
+                <p class="text-slate-400 text-sm">Acompanhamento local das negociações, contato com fornecedores, validação de informações e suporte durante o processo de compra internacional.</p>
+            </div>
+            <div id="radar-siscomex" class="bg-navyCard p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-all">
+                <i class="fa-solid fa-file-contract text-gold text-2xl mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Habilitação no Radar/Siscomex</h3>
+                <p class="text-slate-400 text-sm">Auxiliamos empresas no processo de habilitação para importar legalmente, preparando a documentação necessária e orientando sobre o melhor enquadramento.</p>
+            </div>
+            <div id="beneficios-tributarios" class="bg-navyCard p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-all">
+                <i class="fa-solid fa-calculator text-gold text-2xl mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Planejamento tributário para importação</h3>
+                <p class="text-slate-400 text-sm">Estudamos a melhor estrutura tributária para a operação do cliente, considerando regimes, benefícios fiscais e alternativas para redução legal da carga tributária.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-all">
+                <i class="fa-solid fa-warehouse text-gold text-2xl mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Estruturação no Espírito Santo</h3>
+                <p class="text-slate-400 text-sm">Apoio para empresas que desejam operar com estrutura no ES, incluindo escritório, galpão logístico e orientação sobre benefícios fiscais aplicáveis ao atacado e varejo.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-all">
+                <i class="fa-solid fa-passport text-gold text-2xl mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Desembaraço aduaneiro</h3>
+                <p class="text-slate-400 text-sm">Acompanhamento do processo de nacionalização da mercadoria, documentação, conferência, liberação alfandegária e integração com despachantes e operadores logísticos.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 hover:border-gold/50 transition-all">
+                <i class="fa-solid fa-truck-fast text-gold text-2xl mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Logística internacional e nacional</h3>
+                <p class="text-slate-400 text-sm">Suporte no transporte internacional, embarque, frete, seguro, armazenagem, distribuição e entrega da mercadoria ao destino final.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PARA QUEM É A MEGA IMPORTADORA -->
+    <section class="py-20 bg-navy/40 border-b border-gold/10 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-gold text-xs font-bold uppercase tracking-widest">Público-Alvo</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Para quem é a Mega Importadora</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-navyCard p-6 rounded-xl border border-slate-800 flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                    <p class="text-slate-300 text-sm">Empresas que desejam importar pela primeira vez.</p>
+                </div>
+                <div class="bg-navyCard p-6 rounded-xl border border-slate-800 flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                    <p class="text-slate-300 text-sm">Lojistas que querem comprar direto da fábrica.</p>
+                </div>
+                <div class="bg-navyCard p-6 rounded-xl border border-slate-800 flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                    <p class="text-slate-300 text-sm">Distribuidores que buscam melhorar margem de lucro.</p>
+                </div>
+                <div class="bg-navyCard p-6 rounded-xl border border-slate-800 flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                    <p class="text-slate-300 text-sm">E-commerces que desejam encontrar produtos competitivos.</p>
+                </div>
+                <div class="bg-navyCard p-6 rounded-xl border border-slate-800 flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                    <p class="text-slate-300 text-sm">Atacadistas e varejistas que querem reduzir carga tributária.</p>
+                </div>
+                <div class="bg-navyCard p-6 rounded-xl border border-slate-800 flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                    <p class="text-slate-300 text-sm">Empresas que já importam, mas querem profissionalizar o processo.</p>
+                </div>
+                <div class="bg-navyCard p-6 rounded-xl border border-slate-800 flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                    <p class="text-slate-300 text-sm">Empreendedores que querem vender produtos importados no Brasil.</p>
+                </div>
+                <div class="bg-navyCard p-6 rounded-xl border border-slate-800 flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                    <p class="text-slate-300 text-sm">Indústrias que buscam insumos, peças, máquinas ou equipamentos fora do país.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. DIFERENCIAIS DA MEGA IMPORTADORA -->
+    <section class="py-20 px-4 max-w-7xl mx-auto border-b border-gold/10">
+        <div class="text-center mb-16">
+            <span class="text-gold text-xs font-bold uppercase tracking-widest">Nossas Vantagens</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Por que importar com a Mega?</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="border-l-2 border-gold pl-6 py-2">
+                <h3 class="text-lg font-bold text-white mb-2">Acompanhamento completo</h3>
+                <p class="text-slate-400 text-sm">Você não fica sozinho em nenhuma etapa. Nossa equipe acompanha desde a ideia inicial até a chegada da mercadoria.</p>
+            </div>
+            <div class="border-l-2 border-gold pl-6 py-2">
+                <h3 class="text-lg font-bold text-white mb-2">Fornecedores cadastrados e homologados</h3>
+                <p class="text-slate-400 text-sm">Trabalhamos com fornecedores avaliados, reduzindo riscos de golpe, atraso, baixa qualidade ou problemas documentais.</p>
+            </div>
+            <div class="border-l-2 border-gold pl-6 py-2">
+                <h3 class="text-lg font-bold text-white mb-2">Estratégia tributária</h3>
+                <p class="text-slate-400 text-sm">Ajudamos o cliente a estruturar a importação de forma inteligente, buscando alternativas legais para pagar menos impostos e vender com mais competitividade.</p>
+            </div>
+            <div class="border-l-2 border-gold pl-6 py-2">
+                <h3 class="text-lg font-bold text-white mb-2">Operação no Espírito Santo</h3>
+                <p class="text-slate-400 text-sm">Estrutura com escritório, apoio logístico e possibilidade de enquadramento em benefícios fiscais para operações atacadistas e varejistas.</p>
+            </div>
+            <div class="border-l-2 border-gold pl-6 py-2">
+                <h3 class="text-lg font-bold text-white mb-2">Foco em margem e viabilidade</h3>
+                <p class="text-slate-400 text-sm">Antes de importar, avaliamos se o produto tem potencial real de venda no Brasil.</p>
+            </div>
+            <div class="border-l-2 border-gold pl-6 py-2">
+                <h3 class="text-lg font-bold text-white mb-2">Atendimento consultivo</h3>
+                <p class="text-slate-400 text-sm">Não vendemos apenas importação. Estruturamos uma operação para o cliente crescer de forma segura.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. COMO FUNCIONA O PROCESSO -->
+    <section id="como-funciona" class="py-20 bg-navy/60 border-b border-gold/10 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs font-bold uppercase tracking-widest">Etapas Claras</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Como funciona o processo</h2>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <span class="w-12 h-12 bg-gold text-navy font-extrabold rounded-xl flex items-center justify-center text-xl shrink-0">01</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Etapa 1 — Diagnóstico da empresa</h3>
+                        <p class="text-slate-400 text-sm mt-1">Entendemos o perfil do cliente, segmento, capacidade de investimento, produto desejado e objetivo comercial.</p>
+                    </div>
+                </div>
+                <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <span class="w-12 h-12 bg-gold text-navy font-extrabold rounded-xl flex items-center justify-center text-xl shrink-0">02</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Etapa 2 — Análise tributária e viabilidade</h3>
+                        <p class="text-slate-400 text-sm mt-1">Avaliamos o melhor caminho para importar, vender no Brasil e reduzir custos dentro da legalidade.</p>
+                    </div>
+                </div>
+                <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <span class="w-12 h-12 bg-gold text-navy font-extrabold rounded-xl flex items-center justify-center text-xl shrink-0">03</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Etapa 3 — Pesquisa de produtos e fornecedores</h3>
+                        <p class="text-slate-400 text-sm mt-1">Buscamos fornecedores internacionais, validamos opções e analisamos preço, qualidade, documentação e prazo.</p>
+                    </div>
+                </div>
+                <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <span class="w-12 h-12 bg-gold text-navy font-extrabold rounded-xl flex items-center justify-center text-xl shrink-0">04</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Etapa 4 — Habilitação no Radar</h3>
+                        <p class="text-slate-400 text-sm mt-1">Auxiliamos o cliente no processo necessário para estar apto a importar formalmente.</p>
+                    </div>
+                </div>
+                <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <span class="w-12 h-12 bg-gold text-navy font-extrabold rounded-xl flex items-center justify-center text-xl shrink-0">05</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Etapa 5 — Negociação e compra internacional</h3>
+                        <p class="text-slate-400 text-sm mt-1">Apoiamos na negociação, amostras, contrato com fornecedor, pagamento e organização do pedido.</p>
+                    </div>
+                </div>
+                <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <span class="w-12 h-12 bg-gold text-navy font-extrabold rounded-xl flex items-center justify-center text-xl shrink-0">06</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Etapa 6 — Embarque, logística e desembaraço</h3>
+                        <p class="text-slate-400 text-sm mt-1">Acompanhamos transporte, documentação, chegada da mercadoria e liberação aduaneira.</p>
+                    </div>
+                </div>
+                <div class="bg-navyCard p-6 rounded-2xl border border-gold/20 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <span class="w-12 h-12 bg-gold text-navy font-extrabold rounded-xl flex items-center justify-center text-xl shrink-0">07</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Etapa 7 — Entrega e estruturação comercial</h3>
+                        <p class="text-slate-400 text-sm mt-1">Apoiamos a entrada da mercadoria no Brasil e orientamos sobre venda, distribuição e continuidade da operação.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SERVIÇOS QUE PODEM SER ADICIONADOS -->
+    <section class="py-20 px-4 max-w-7xl mx-auto border-b border-gold/10">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-gold text-xs font-bold uppercase tracking-widest">Módulos Opcionais</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1 mb-4">Serviços adicionais</h2>
+            <p class="text-slate-400">
+                Além dos serviços principais, a Mega Importadora também oferece soluções complementares sob medida:
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-navyCard p-6 rounded-xl border border-slate-800">
+                <h3 class="text-base font-bold text-gold mb-2"><i class="fa-solid fa-fire mr-2"></i>Análise de produto campeão</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Estudo para identificar produtos com alto potencial de venda no Brasil.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-xl border border-slate-800">
+                <h3 class="text-base font-bold text-gold mb-2"><i class="fa-solid fa-file-invoice-dollar mr-2"></i>Cotação internacional personalizada</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Busca de fornecedores com comparação de preço, prazo, MOQ, qualidade e condições de pagamento.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-xl border border-slate-800">
+                <h3 class="text-base font-bold text-gold mb-2"><i class="fa-solid fa-clipboard-check mr-2"></i>Inspeção de fábrica e produção</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Verificação do fornecedor, qualidade da produção, embalagem e conformidade do pedido.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-xl border border-slate-800">
+                <h3 class="text-base font-bold text-gold mb-2"><i class="fa-solid fa-box-open mr-2"></i>Acompanhamento de amostras</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Gestão do pedido de amostras para validação antes da compra em volume.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-xl border border-slate-800">
+                <h3 class="text-base font-bold text-gold mb-2"><i class="fa-solid fa-folder-open mr-2"></i>Gestão documental da importação</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Organização de invoice, packing list, BL, certificados e demais documentos necessários.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-xl border border-slate-800">
+                <h3 class="text-base font-bold text-gold mb-2"><i class="fa-solid fa-tags mr-2"></i>Consultoria para precificação no Brasil</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Cálculo estimado de custo final, impostos, margem, preço de venda e ponto de equilíbrio.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-xl border border-slate-800">
+                <h3 class="text-base font-bold text-gold mb-2"><i class="fa-solid fa-briefcase mr-2"></i>Abertura ou adequação de empresa</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Orientação sobre CNAE, regime tributário, estrutura societária e enquadramento operacional.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-xl border border-slate-800">
+                <h3 class="text-base font-bold text-gold mb-2"><i class="fa-solid fa-store mr-2"></i>Planejamento para marketplaces</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Estratégia para vender produtos importados no Mercado Livre, Amazon, Shopee e e-commerce próprio.</p>
+            </div>
+            <div class="bg-navyCard p-6 rounded-xl border border-slate-800">
+                <h3 class="text-base font-bold text-gold mb-2"><i class="fa-solid fa-diagram-project mr-2"></i>Modelos de Operação</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Orientação sobre importação por conta própria, conta e ordem ou encomenda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FERRAMENTAS INTERATIVAS -->
+    <section id="ferramentas" class="py-20 bg-navy/40 border-b border-gold/10 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs font-bold uppercase tracking-widest">Use Agora</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Ferramentas de Apoio à Decisão</h2>
+                <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-sm">Simule custos, compare modalidades de frete e tire dúvidas antes mesmo de falar com um consultor.</p>
+            </div>
+
+            <!-- CALCULADORA DE CUSTO -->
+            <div id="calculadora" class="bg-navyCard p-8 md:p-12 rounded-3xl border border-gold/30 shadow-2xl max-w-4xl mx-auto mb-10">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white">Simulador de Custo Estimado</h3>
+                    <p class="text-slate-400 text-sm mt-1">Calcule uma estimativa de custo de importação simplificada</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gold uppercase mb-2">Valor da Carga (USD)</label>
+                        <input type="number" id="valorUSD" placeholder="Ex: 1000" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gold uppercase mb-2">Frete Internacional (USD)</label>
+                        <input type="number" id="freteUSD" placeholder="Ex: 200" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gold uppercase mb-2">Cotação Dólar (BRL)</label>
+                        <input type="number" id="cotacaoUSD" value="5.20" step="0.01" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
+                    </div>
+                </div>
+
+                <button onclick="calcularImportacao()" class="w-full bg-gold text-navy font-bold py-4 rounded-xl hover:bg-goldHover transition-colors uppercase tracking-wider">
+                    Calcular Custo Estimado (R$)
+                </button>
+
+                <div id="resultado" class="hidden mt-8 p-6 bg-navyDark rounded-xl border border-gold/20">
+                    <h4 class="text-slate-400 text-xs font-bold uppercase mb-2">Estimativa Total Nacionalizada</h4>
+                    <div class="text-3xl font-extrabold text-gold" id="totalBRL">R$ 0,00</div>
+                    <p class="text-xs text-slate-500 mt-2">*Inclui estimativa média de tributação e taxas aduaneiras padrão.</p>
+                </div>
+            </div>
+
+            <!-- SIMULADOR DE FRETE -->
+            <div id="simulador-frete" class="bg-navyCard p-8 md:p-12 rounded-3xl border border-gold/30 shadow-2xl max-w-4xl mx-auto mb-10">
+                <h3 class="text-2xl md:text-3xl font-bold text-white text-center mb-6">Simulador de Frete: Aéreo vs Marítimo</h3>
+                <p class="text-slate-400 text-sm text-center mb-8">Descubra qual modalidade compensa mais para o seu produto.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gold uppercase mb-2">Peso Total (kg)</label>
+                        <input type="number" id="pesoKg" placeholder="Ex: 100" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gold uppercase mb-2">Volume Total (m³)</label>
+                        <input type="number" id="volumeM3" placeholder="Ex: 2.5" step="0.01" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
+                    </div>
+                </div>
+
+                <button onclick="simularFrete()" class="w-full mt-6 bg-gold text-navy font-bold py-4 rounded-xl hover:bg-goldHover transition-colors uppercase tracking-wider">
+                    Comparar Modalidades
+                </button>
+
+                <div id="resultadoFrete" class="hidden mt-8 p-6 bg-navyDark rounded-xl border border-gold/20">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-slate-400 text-xs font-bold uppercase mb-2">✈️ Frete Aéreo</h4>
+                            <p class="text-2xl font-bold text-gold" id="freteAereo">---</p>
+                            <p class="text-xs text-slate-500 mt-1">Base: US$ 6,50/kg (carga geral)</p>
+                        </div>
+                        <div>
+                            <h4 class="text-slate-400 text-xs font-bold uppercase mb-2">🚢 Frete Marítimo</h4>
+                            <p class="text-2xl font-bold text-gold" id="freteMaritimo">---</p>
+                            <p class="text-xs text-slate-500 mt-1">Base: US$ 60/m³ (LCL)</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 bg-gold/10 border border-gold/30 rounded-lg text-center text-sm" id="recomendacaoFrete"></div>
+                </div>
+            </div>
+
+            <!-- CONSULTA NCM -->
+            <div id="consulta-ncm" class="bg-navyCard p-8 rounded-3xl border border-gold/30 max-w-3xl mx-auto mb-10">
+                <h3 class="text-2xl font-bold text-white text-center mb-2">🔍 Consulta NCM e Alíquotas</h3>
+                <p class="text-slate-400 text-sm text-center mb-6">Base ilustrativa de produtos comuns — consulte sempre um despachante para o NCM exato do seu item.</p>
+                <input type="text" id="buscaNCM" placeholder="Digite o nome do produto (ex: relógio, fone)" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
+                <button onclick="buscarNCM()" class="mt-4 w-full bg-gold text-navy font-bold py-3 rounded-xl hover:bg-goldHover transition-colors">Pesquisar</button>
+                <div id="resultadoNCM" class="mt-6 text-slate-300 text-sm"></div>
+            </div>
+
+            <!-- GLOSSÁRIO -->
+            <div id="glossario" class="max-w-4xl mx-auto">
+                <h3 class="text-2xl md:text-3xl font-bold text-white text-center mb-10">📚 Glossário do Importador</h3>
+                <div class="space-y-4">
+                    <div class="bg-navyCard p-4 rounded-xl border border-gold/20">
+                        <button onclick="toggleGlossario(this)" class="w-full text-left flex justify-between items-center text-white font-bold">
+                            <span>O que é INCOTERM FOB?</span>
+                            <i class="fa-solid fa-chevron-down text-gold transition-transform"></i>
+                        </button>
+                        <div class="glossario-conteudo hidden mt-3 text-slate-300 text-sm border-t border-gold/10 pt-3">
+                            FOB (Free On Board) significa que o vendedor entrega a mercadoria a bordo do navio no porto de origem. O comprador arca com o frete e seguro a partir daí.
+                        </div>
+                    </div>
+                    <div class="bg-navyCard p-4 rounded-xl border border-gold/20">
+                        <button onclick="toggleGlossario(this)" class="w-full text-left flex justify-between items-center text-white font-bold">
+                            <span>O que é INCOTERM CIF?</span>
+                            <i class="fa-solid fa-chevron-down text-gold transition-transform"></i>
+                        </button>
+                        <div class="glossario-conteudo hidden mt-3 text-slate-300 text-sm border-t border-gold/10 pt-3">
+                            CIF (Cost, Insurance and Freight) significa que o vendedor já inclui no preço o custo do produto, o frete internacional e o seguro até o porto de destino.
+                        </div>
+                    </div>
+                    <div class="bg-navyCard p-4 rounded-xl border border-gold/20">
+                        <button onclick="toggleGlossario(this)" class="w-full text-left flex justify-between items-center text-white font-bold">
+                            <span>O que é INCOTERM EXW?</span>
+                            <i class="fa-solid fa-chevron-down text-gold transition-transform"></i>
+                        </button>
+                        <div class="glossario-conteudo hidden mt-3 text-slate-300 text-sm border-t border-gold/10 pt-3">
+                            EXW (Ex Works) significa que o comprador retira a mercadoria diretamente na fábrica, assumindo toda a logística, frete e seguro a partir daquele ponto.
+                        </div>
+                    </div>
+                    <div class="bg-navyCard p-4 rounded-xl border border-gold/20">
+                        <button onclick="toggleGlossario(this)" class="w-full text-left flex justify-between items-center text-white font-bold">
+                            <span>O que é Bill of Lading (BL)?</span>
+                            <i class="fa-solid fa-chevron-down text-gold transition-transform"></i>
+                        </button>
+                        <div class="glossario-conteudo hidden mt-3 text-slate-300 text-sm border-t border-gold/10 pt-3">
+                            É o conhecimento de embarque marítimo — documento emitido pelo armador que comprova o recebimento da carga e serve como título de propriedade da mercadoria.
+                        </div>
+                    </div>
+                    <div class="bg-navyCard p-4 rounded-xl border border-gold/20">
+                        <button onclick="toggleGlossario(this)" class="w-full text-left flex justify-between items-center text-white font-bold">
+                            <span>O que é Air Waybill (AWB)?</span>
+                            <i class="fa-solid fa-chevron-down text-gold transition-transform"></i>
+                        </button>
+                        <div class="glossario-conteudo hidden mt-3 text-slate-300 text-sm border-t border-gold/10 pt-3">
+                            É o equivalente ao BL para o transporte aéreo — documento que acompanha a carga e comprova o contrato de transporte com a companhia aérea.
+                        </div>
+                    </div>
+                    <div class="bg-navyCard p-4 rounded-xl border border-gold/20">
+                        <button onclick="toggleGlossario(this)" class="w-full text-left flex justify-between items-center text-white font-bold">
+                            <span>O que é o Radar Siscomex?</span>
+                            <i class="fa-solid fa-chevron-down text-gold transition-transform"></i>
+                        </button>
+                        <div class="glossario-conteudo hidden mt-3 text-slate-300 text-sm border-t border-gold/10 pt-3">
+                            É a habilitação obrigatória da Receita Federal para que uma empresa possa importar ou exportar oficialmente. Existe nas modalidades Express, Limitado e Ilimitado, de acordo com o valor movimentado.
+                        </div>
+                    </div>
+                    <div class="bg-navyCard p-4 rounded-xl border border-gold/20">
+                        <button onclick="toggleGlossario(this)" class="w-full text-left flex justify-between items-center text-white font-bold">
+                            <span>O que é DI / Duimp?</span>
+                            <i class="fa-solid fa-chevron-down text-gold transition-transform"></i>
+                        </button>
+                        <div class="glossario-conteudo hidden mt-3 text-slate-300 text-sm border-t border-gold/10 pt-3">
+                            DI (Declaração de Importação) é o registro que formaliza o desembaraço aduaneiro. A Duimp (Declaração Única de Importação) é o novo modelo que está substituindo a DI, unificando as informações comerciais, fiscais e cambiais.
+                        </div>
+                    </div>
+                    <div class="bg-navyCard p-4 rounded-xl border border-gold/20">
+                        <button onclick="toggleGlossario(this)" class="w-full text-left flex justify-between items-center text-white font-bold">
+                            <span>O que é NCM?</span>
+                            <i class="fa-solid fa-chevron-down text-gold transition-transform"></i>
+                        </button>
+                        <div class="glossario-conteudo hidden mt-3 text-slate-300 text-sm border-t border-gold/10 pt-3">
+                            Nomenclatura Comum do Mercosul — código numérico que classifica cada mercadoria e determina as alíquotas de impostos (II, IPI, ICMS) aplicáveis na importação.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CHAMADA COMERCIAL -->
+    <section id="contato" class="py-20 bg-gradient-to-b from-navy to-navyDark border-b border-gold/20 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-6 leading-tight">
+                Importar sem planejamento pode gerar prejuízo.<br class="hidden sm:inline"> Importar com estratégia pode transformar sua empresa.
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-2xl mx-auto">
+                Com a Mega Importadora, sua empresa ganha acesso a fornecedores internacionais, estrutura logística, suporte tributário e acompanhamento especializado para comprar melhor, vender com mais margem e crescer no mercado brasileiro.
+            </p>
+
+            <p class="text-gold font-semibold text-lg mb-8">
+                Fale agora com um consultor e descubra como começar sua operação de importação.
+            </p>
+
+            <div class="bg-navyCard p-8 rounded-2xl border border-gold/30 max-w-md mx-auto shadow-2xl">
+                <img src="assets/logo-icon.jpg" alt="Mega Importadora" class="h-16 w-16 rounded-full object-cover border border-gold/40 mx-auto mb-4">
+                <p class="text-white font-bold text-xl mb-1">André Gomes</p>
+                <p class="text-slate-400 text-xs uppercase tracking-widest mb-6">Consultor em Importação</p>
+                <a href="https://wa.me/5522999898596?text=Ol%C3%A1%2C%20Andr%C3%A9.%20Tenho%20interesse%20em%20importar%20produtos%20com%20a%20Mega%20Importadora%20e%20gostaria%20de%20entender%20como%20funciona%20a%20consultoria."
+                   target="_blank"
+                   class="w-full bg-gold text-navy font-bold py-4 rounded-xl hover:bg-goldHover transition-colors flex items-center justify-center gap-3 text-base shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>WhatsApp: 22 99989-8596</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. RODAPÉ -->
+    <footer class="bg-navyDark py-12 px-4 text-center border-t border-gold/10">
+        <div class="max-w-7xl mx-auto">
+            <img src="assets/logo-icon.jpg" alt="Mega Importadora" class="h-16 w-16 rounded-full object-cover border border-gold/40 mx-auto mb-4">
+            <h3 class="text-gold font-bold text-xl tracking-wider mb-1">MEGA IMPORTADORA</h3>
+            <p class="text-xs text-slate-400 tracking-widest uppercase mb-6">Sua conexão com o mundo</p>
+            <p class="text-slate-400 text-xs max-w-2xl mx-auto mb-6 leading-relaxed">
+                Consultoria em importação, fornecedores internacionais, Radar, planejamento tributário, logística e desembaraço aduaneiro.
+            </p>
+            <div class="text-xs text-slate-500 space-y-1">
+                <p>Contato: <strong>André Gomes</strong> | Telefone/WhatsApp: <a href="tel:22999898596" class="text-gold hover:underline">22 99989-8596</a></p>
+                <p class="mt-4">&copy; 2026 Mega Importadora. Todos os direitos reservados.</p>
+                <p class="mt-3 text-slate-600">Desenvolvido por Nexus IA e Líder Brasil</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="https://wa.me/5522999898596?text=Ol%C3%A1%2C%20Andr%C3%A9.%20Tenho%20interesse%20em%20importar%20produtos%20com%20a%20Mega%20Importadora%20e%20gostaria%20de%20entender%20como%20funciona%20a%20consultoria."
+       target="_blank"
+       title="Falar no WhatsApp"
+       class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:bg-green-600 hover:scale-110 transition-all">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPT DO MENU -->
+    <script>
+        function toggleMenu() {
+            const panel = document.getElementById('menuPanel');
+            const icon = document.getElementById('menuIcon');
+            panel.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+    </script>
+
+    <!-- SCRIPT DO WIDGET DE CÂMBIO -->
+    <script>
+        async function atualizarCambio() {
+            try {
+                const response = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,CNY-BRL');
+                const data = await response.json();
+                document.getElementById('usdbrl').innerText = `R$ ${parseFloat(data.USDBRL.bid).toFixed(2)}`;
+                document.getElementById('cnybrl').innerText = `R$ ${parseFloat(data.CNYBRL.bid).toFixed(2)}`;
+                document.getElementById('data-cambio').innerText = new Date(data.USDBRL.create_date).toLocaleString('pt-BR');
+            } catch (error) {
+                document.getElementById('usdbrl').innerText = '⚠️ erro';
+                document.getElementById('cnybrl').innerText = '⚠️ erro';
+            }
+        }
+        atualizarCambio();
+        setInterval(atualizarCambio, 300000);
+    </script>
+
+    <!-- SCRIPT DA CALCULADORA -->
+    <script>
+        function calcularImportacao() {
+            const valorUSD = parseFloat(document.getElementById('valorUSD').value) || 0;
+            const freteUSD = parseFloat(document.getElementById('freteUSD').value) || 0;
+            const cotacaoUSD = parseFloat(document.getElementById('cotacaoUSD').value) || 1;
+
+            if (valorUSD <= 0) {
+                alert('Por favor, digite o valor da carga.');
+                return;
+            }
+
+            const cifUSD = valorUSD + freteUSD;
+            const cifBRL = cifUSD * cotacaoUSD;
+            const totalEstimadoBRL = cifBRL * 1.65;
+
+            document.getElementById('totalBRL').innerText = totalEstimadoBRL.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            document.getElementById('resultado').classList.remove('hidden');
+        }
+    </script>
+
+    <!-- SCRIPT DO SIMULADOR DE FRETE -->
+    <script>
+        function simularFrete() {
+            const peso = parseFloat(document.getElementById('pesoKg').value) || 0;
+            const volume = parseFloat(document.getElementById('volumeM3').value) || 0;
+
+            if (peso <= 0 && volume <= 0) {
+                alert('Preencha pelo menos peso ou volume.');
+                return;
+            }
+
+            const tarifaAerea = 6.50; // USD/kg
+            const tarifaMaritima = 60; // USD/m³
+
+            const pesoCubado = volume * 167;
+            const pesoAereo = Math.max(peso, pesoCubado);
+
+            const custoAereoUSD = pesoAereo * tarifaAerea;
+            const custoMaritimoUSD = volume * tarifaMaritima;
+
+            document.getElementById('freteAereo').innerText = `US$ ${custoAereoUSD.toFixed(2)}`;
+            document.getElementById('freteMaritimo').innerText = `US$ ${custoMaritimoUSD.toFixed(2)}`;
+
+            let recomendacao = '';
+            if (custoAereoUSD < custoMaritimoUSD) {
+                recomendacao = '✅ Para essa carga, o Frete Aéreo está mais barato. Ideal para produtos de alto valor e urgência.';
+            } else if (custoMaritimoUSD < custoAereoUSD) {
+                recomendacao = '✅ Para essa carga, o Frete Marítimo é mais econômico. Perfeito para grandes volumes e produtos pesados.';
+            } else {
+                recomendacao = '⚖️ Os valores estão empatados. Considere o prazo de entrega: aéreo é mais rápido, marítimo é mais lento.';
+            }
+            document.getElementById('recomendacaoFrete').innerHTML = recomendacao;
+            document.getElementById('resultadoFrete').classList.remove('hidden');
+        }
+    </script>
+
+    <!-- SCRIPT DA CONSULTA NCM -->
+    <script>
+        const baseNCM = [
+            { produto: 'relógio', ncm: '9102.12.00', ii: '20%', ipi: '15%', icms: '18%' },
+            { produto: 'fone de ouvido', ncm: '8518.30.00', ii: '16%', ipi: '10%', icms: '18%' },
+            { produto: 'camiseta', ncm: '6109.10.00', ii: '20%', ipi: '0%', icms: '18%' },
+            { produto: 'celular', ncm: '8517.13.00', ii: '16%', ipi: '15%', icms: '18%' },
+            { produto: 'brinquedo', ncm: '9503.00.99', ii: '20%', ipi: '0%', icms: '18%' },
+            { produto: 'mochila', ncm: '4202.92.00', ii: '20%', ipi: '15%', icms: '18%' },
+            { produto: 'tênis', ncm: '6404.11.00', ii: '35%', ipi: '0%', icms: '18%' },
+            { produto: 'bolsa', ncm: '4202.22.00', ii: '20%', ipi: '15%', icms: '18%' },
+        ];
+
+        function buscarNCM() {
+            const termo = document.getElementById('buscaNCM').value.toLowerCase().trim();
+            const resultado = baseNCM.filter(item => item.produto.includes(termo));
+            const div = document.getElementById('resultadoNCM');
+            if (termo === '') {
+                div.innerHTML = '';
+            } else if (resultado.length === 0) {
+                div.innerHTML = '<p class="text-yellow-400">Nenhum produto encontrado. Consulte um especialista.</p>';
+            } else {
+                div.innerHTML = resultado.map(item => `
+                    <div class="bg-navyDark p-4 rounded-lg border border-gold/10 mt-3">
+                        <p><strong class="text-gold">Produto:</strong> ${item.produto}</p>
+                        <p><strong class="text-gold">NCM:</strong> ${item.ncm}</p>
+                        <p><strong class="text-gold">II:</strong> ${item.ii} | <strong class="text-gold">IPI:</strong> ${item.ipi} | <strong class="text-gold">ICMS:</strong> ${item.icms}</p>
+                    </div>
+                `).join('');
+            }
+        }
+    </script>
+
+    <!-- SCRIPT DO GLOSSÁRIO -->
+    <script>
+        function toggleGlossario(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+</html>
