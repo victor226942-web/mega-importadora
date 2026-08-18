@@ -440,7 +440,7 @@
             <div class="text-center mb-16">
                 <span class="text-gold text-xs font-bold uppercase tracking-widest">Use Agora</span>
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Ferramentas de Apoio à Decisão</h2>
-                <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-sm">Simule custos, compare modalidades de frete e tire dúvidas antes mesmo de falar com um consultor.</p>
+                <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-sm">Simule custos e tire dúvidas antes mesmo de falar com um consultor.</p>
             </div>
 
             <!-- CALCULADORA DE CUSTO -->
@@ -450,19 +450,20 @@
                     <p class="text-slate-400 text-sm mt-1">Calcule uma estimativa de custo de importação simplificada</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
                         <label class="block text-xs font-bold text-gold uppercase mb-2">Valor da Carga (USD)</label>
                         <input type="number" id="valorUSD" placeholder="Ex: 1000" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-gold uppercase mb-2">Frete Internacional (USD)</label>
-                        <input type="number" id="freteUSD" placeholder="Ex: 200" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
-                    </div>
-                    <div>
                         <label class="block text-xs font-bold text-gold uppercase mb-2">Cotação Dólar (BRL)</label>
                         <input type="number" id="cotacaoUSD" value="5.20" step="0.01" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
                     </div>
+                </div>
+
+                <div class="mb-6 p-3 bg-gold/10 border border-gold/30 rounded-lg text-center text-xs text-slate-300">
+                    <i class="fa-solid fa-circle-info text-gold mr-1"></i>
+                    Aplicamos uma tarifa estimada de <strong class="text-gold">75%</strong> sobre o valor da carga — já inclui frete internacional, impostos e taxas aduaneiras.
                 </div>
 
                 <button onclick="calcularImportacao()" class="w-full bg-gold text-navy font-bold py-4 rounded-xl hover:bg-goldHover transition-colors uppercase tracking-wider">
@@ -473,43 +474,6 @@
                     <h4 class="text-slate-400 text-xs font-bold uppercase mb-2">Estimativa Total Nacionalizada</h4>
                     <div class="text-3xl font-extrabold text-gold" id="totalBRL">R$ 0,00</div>
                     <p class="text-xs text-slate-500 mt-2">*Inclui estimativa média de tributação e taxas aduaneiras padrão.</p>
-                </div>
-            </div>
-
-            <!-- SIMULADOR DE FRETE -->
-            <div id="simulador-frete" class="bg-navyCard p-8 md:p-12 rounded-3xl border border-gold/30 shadow-2xl max-w-4xl mx-auto mb-10">
-                <h3 class="text-2xl md:text-3xl font-bold text-white text-center mb-6">Simulador de Frete: Aéreo vs Marítimo</h3>
-                <p class="text-slate-400 text-sm text-center mb-8">Descubra qual modalidade compensa mais para o seu produto.</p>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-xs font-bold text-gold uppercase mb-2">Peso Total (kg)</label>
-                        <input type="number" id="pesoKg" placeholder="Ex: 100" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gold uppercase mb-2">Volume Total (m³)</label>
-                        <input type="number" id="volumeM3" placeholder="Ex: 2.5" step="0.01" class="w-full bg-navyDark border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-gold">
-                    </div>
-                </div>
-
-                <button onclick="simularFrete()" class="w-full mt-6 bg-gold text-navy font-bold py-4 rounded-xl hover:bg-goldHover transition-colors uppercase tracking-wider">
-                    Comparar Modalidades
-                </button>
-
-                <div id="resultadoFrete" class="hidden mt-8 p-6 bg-navyDark rounded-xl border border-gold/20">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <h4 class="text-slate-400 text-xs font-bold uppercase mb-2">✈️ Frete Aéreo</h4>
-                            <p class="text-2xl font-bold text-gold" id="freteAereo">---</p>
-                            <p class="text-xs text-slate-500 mt-1">Base: US$ 6,50/kg (carga geral)</p>
-                        </div>
-                        <div>
-                            <h4 class="text-slate-400 text-xs font-bold uppercase mb-2">🚢 Frete Marítimo</h4>
-                            <p class="text-2xl font-bold text-gold" id="freteMaritimo">---</p>
-                            <p class="text-xs text-slate-500 mt-1">Base: US$ 60/m³ (LCL)</p>
-                        </div>
-                    </div>
-                    <div class="mt-4 p-3 bg-gold/10 border border-gold/30 rounded-lg text-center text-sm" id="recomendacaoFrete"></div>
                 </div>
             </div>
 
@@ -689,7 +653,6 @@
     <script>
         function calcularImportacao() {
             const valorUSD = parseFloat(document.getElementById('valorUSD').value) || 0;
-            const freteUSD = parseFloat(document.getElementById('freteUSD').value) || 0;
             const cotacaoUSD = parseFloat(document.getElementById('cotacaoUSD').value) || 1;
 
             if (valorUSD <= 0) {
@@ -697,48 +660,12 @@
                 return;
             }
 
-            const cifUSD = valorUSD + freteUSD;
-            const cifBRL = cifUSD * cotacaoUSD;
-            const totalEstimadoBRL = cifBRL * 1.65;
+            // Tarifa fixa estimada de 75%: já inclui frete internacional, impostos e taxas aduaneiras
+            const valorBRL = valorUSD * cotacaoUSD;
+            const totalEstimadoBRL = valorBRL * 1.75;
 
             document.getElementById('totalBRL').innerText = totalEstimadoBRL.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
             document.getElementById('resultado').classList.remove('hidden');
-        }
-    </script>
-
-    <!-- SCRIPT DO SIMULADOR DE FRETE -->
-    <script>
-        function simularFrete() {
-            const peso = parseFloat(document.getElementById('pesoKg').value) || 0;
-            const volume = parseFloat(document.getElementById('volumeM3').value) || 0;
-
-            if (peso <= 0 && volume <= 0) {
-                alert('Preencha pelo menos peso ou volume.');
-                return;
-            }
-
-            const tarifaAerea = 6.50; // USD/kg
-            const tarifaMaritima = 60; // USD/m³
-
-            const pesoCubado = volume * 167;
-            const pesoAereo = Math.max(peso, pesoCubado);
-
-            const custoAereoUSD = pesoAereo * tarifaAerea;
-            const custoMaritimoUSD = volume * tarifaMaritima;
-
-            document.getElementById('freteAereo').innerText = `US$ ${custoAereoUSD.toFixed(2)}`;
-            document.getElementById('freteMaritimo').innerText = `US$ ${custoMaritimoUSD.toFixed(2)}`;
-
-            let recomendacao = '';
-            if (custoAereoUSD < custoMaritimoUSD) {
-                recomendacao = '✅ Para essa carga, o Frete Aéreo está mais barato. Ideal para produtos de alto valor e urgência.';
-            } else if (custoMaritimoUSD < custoAereoUSD) {
-                recomendacao = '✅ Para essa carga, o Frete Marítimo é mais econômico. Perfeito para grandes volumes e produtos pesados.';
-            } else {
-                recomendacao = '⚖️ Os valores estão empatados. Considere o prazo de entrega: aéreo é mais rápido, marítimo é mais lento.';
-            }
-            document.getElementById('recomendacaoFrete').innerHTML = recomendacao;
-            document.getElementById('resultadoFrete').classList.remove('hidden');
         }
     </script>
 
